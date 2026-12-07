@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eeebf3">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>English Practice</title>
+<style>
+:root{--bg:#eeebf3;--ink:#1a1033;--indigo:#200b5a;--deep:#12062e;--teal:#00e0b8;--tealD:#059b87;--purple:#b05cff;--blue:#0a84ff;--coral:#ff5a3c;--gray:#333;--grayD:#1b1b1b;--yellow:#ffe600}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}
+.top h1{font-size:25px;font-weight:400;margin:0;letter-spacing:-.2px}
+.top .back{background:none;border:0;color:var(--indigo);font-size:24px;padding:0 10px 0 0}
+.top h1.b{color:var(--indigo)}
+.dots{background:none;border:0;display:flex;gap:6px;padding:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--indigo)}
+button{font:inherit;cursor:pointer}
+.tcard{background:var(--indigo);border-radius:28px;overflow:hidden;margin-bottom:18px;color:#fff}
+.tcard .hd{display:flex;gap:16px;padding:20px 20px 18px;align-items:center;position:relative}
+.tcard .lab{font-size:15px;letter-spacing:0;text-transform:uppercase}
+.tcard .tt{font-size:21px;font-weight:800;line-height:1.25;margin-top:2px;letter-spacing:-.2px}
+.tcard .ft{background:var(--deep);padding:10px 14px;display:flex;gap:10px}
+.pill{flex:1;border:0;border-radius:30px;padding:9px 12px;line-height:22px;font-weight:700;font-size:17px;color:#fff}
+.sh{flex:none;width:76px;text-align:center}
+.corner{position:absolute;right:18px;top:16px;opacity:.9}
+.rcard{background:var(--gray);border-radius:28px;overflow:hidden;margin-bottom:16px;color:#fff;position:relative;cursor:pointer}
+.rcard.best{outline:4px solid var(--yellow);outline-offset:-4px}
+.tag{position:absolute;right:28px;top:0;background:var(--yellow);color:var(--indigo);font-weight:800;padding:2px 18px 6px;border-radius:0 0 14px 14px;font-size:15px}
+.rcard .ft{background:var(--grayD);padding:14px 18px;display:flex;justify-content:space-between;font-size:18px}
+.segs{display:flex;gap:5px}.segs i{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}.segs i b{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:6px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:20px;font-size:17px}
+.mini .segs i{height:3px}
+.white{background:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(40,20,90,.08)}
+.dgray{background:var(--gray);color:#fff;border-radius:24px;padding:20px;margin-bottom:16px;font-size:19px;font-weight:700}
+h2{font-size:22px;font-weight:400;margin:22px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:center;border-radius:16px;overflow:hidden}
+th{background:#046f60;color:#fff;padding:10px}td{background:#12a692;color:#fff;padding:9px}tr.me td{background:var(--indigo);font-weight:800}
+.small{font-size:13px;color:#7c7392}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3dfec;display:flex;padding:8px 0 calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;background:none;border:0;color:var(--indigo);font-size:13px}
+.tabs button svg{width:28px;height:28px;display:block;margin:0 auto 2px}.tabs .on{font-weight:800}.tabs .on svg *{stroke:var(--coral);fill:var(--coral)}
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}.qbar .segs{flex:1}.qbar .segs i{background:#d4cde6}.qbar button{background:none;border:0;font-size:22px;color:var(--indigo)}
+.chip{display:inline-block;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:800;background:var(--indigo);color:var(--teal)}
+.q{font-size:25px;font-weight:800;margin:14px 0 18px;line-height:1.3}
+.pas{background:#fff;border-radius:20px;padding:16px;font-size:18px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:16px 18px;border-radius:20px;border:3px solid transparent;background:#fff;color:var(--ink);font-size:19px;font-weight:600;box-shadow:0 3px 12px rgba(40,20,90,.07)}
+.opt.ok{border-color:#16b36b;background:#e3f8ee}.opt.bad{border-color:#ef4d5e;background:#fde8ea}
+.main{width:100%;border:0;border-radius:30px;padding:16px;background:var(--indigo);color:#fff;font-weight:800;font-size:19px;margin-top:10px}
+.spk{border:0;border-radius:50%;width:76px;height:76px;background:var(--indigo);color:var(--teal);font-size:34px;display:block;margin:10px auto}
+.inp{width:100%;font-size:24px;padding:14px 16px;border-radius:18px;border:3px solid #d4cde6;background:#fff;color:var(--ink);text-align:center}
+.cat{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:0;border-radius:22px;padding:16px;margin-bottom:12px;text-align:left;color:var(--ink);box-shadow:0 3px 12px rgba(40,20,90,.07)}
+.cat .em{font-size:32px}.cat b{font-size:19px}
+.fcard{background:var(--indigo);color:#fff;border-radius:28px;padding:30px 20px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;margin:14px 0}
+.fcard .w{font-size:38px;font-weight:800}.fcard .zh{font-size:30px;font-weight:800;color:var(--teal)}
+.sheet{position:fixed;inset:0;background:rgba(18,6,46,.5);display:flex;align-items:flex-end;z-index:9}
+.sheet div{background:#fff;width:100%;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--grayD);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;z-index:10;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<script>
+const DATA={
+"Daily Life":["🏠",[["breakfast","早餐","I eat breakfast at seven."],["neighbor","鄰居","My neighbor is very kind."],["umbrella","雨傘","Take an umbrella, it may rain."],["laundry","待洗衣物","I do laundry on Sunday."],["kitchen","廚房","She is cooking in the kitchen."],["borrow","借入","Can I borrow your pen?"],["tired","疲倦的","I feel tired after class."],["hungry","飢餓的","I am hungry now."],["schedule","行程表","My schedule is full today."],["empty","空的","The box is empty."]]],
+"School & Work":["🎓",[["assignment","作業","The assignment is due Friday."],["deadline","截止日期","Don't miss the deadline."],["lecture","講課","The lecture starts at nine."],["semester","學期","This semester is busy."],["professor","教授","The professor gave us feedback."],["presentation","簡報","I made a presentation."],["classmate","同學","My classmate helped me."],["meeting","會議","We have a meeting at two."],["colleague","同事","My colleague is friendly."],["salary","薪水","The salary is good."]]],
+"Travel":["✈️",[["passport","護照","Show your passport, please."],["luggage","行李","My luggage is heavy."],["reservation","訂位","I have a reservation."],["departure","出發","Departure is at eight."],["arrive","抵達","We arrive tomorrow."],["tourist","遊客","Many tourists visit here."],["souvenir","紀念品","I bought a souvenir."],["customs","海關","Go through customs first."],["delay","延誤","The flight has a delay."],["direction","方向","Which direction is the station?"]]],
+"Restaurant":["🍽️",[["menu","菜單","Can I see the menu?"],["order","點餐","I would like to order now."],["bill","帳單","The bill, please."],["tip","小費","Leave a tip for the waiter."],["appetizer","開胃菜","We shared an appetizer."],["dessert","甜點","I want dessert."],["spicy","辣的","This soup is too spicy."],["delicious","美味的","The cake is delicious."],["vegetarian","素食者","She is a vegetarian."],["recommend","推薦","What do you recommend?"]]],
+"Interior Design":["🛋️",[["furniture","家具","The furniture is modern."],["layout","格局","I changed the room layout."],["elevation","立面圖","Draw the elevation view."],["material","材料","Choose a durable material."],["texture","質感","The wall has a rough texture."],["lighting","照明","Good lighting matters."],["ceiling","天花板","The ceiling is high."],["partition","隔間","Add a partition here."],["sustainable","永續的","Use sustainable wood."],["budget","預算","Our budget is small."]]],
+"Feelings":["😊",[["nervous","緊張的","I am nervous about the test."],["excited","興奮的","We are excited to go."],["confident","有自信的","She feels confident."],["embarrassed","尷尬的","I was embarrassed."],["grateful","感激的","I am grateful for your help."],["curious","好奇的","Kids are curious."],["patient","有耐心的","Be patient with him."],["honest","誠實的","Give me an honest answer."],["stubborn","固執的","He is very stubborn."],["relaxed","放鬆的","I feel relaxed here."]]]
+};
+const ALLW=[];for(const c in DATA)DATA[c][1].forEach(w=>ALLW.push(w));
+const GRAM=[["She ___ to school every day.",["goes","go","going","gone"],0],["I ___ a book now.",["read","am reading","reads","readed"],1],["There ___ two cats on the sofa.",["is","are","be","am"],1],["He is ___ than his brother.",["tall","taller","tallest","more tall"],1],["We ___ pizza yesterday.",["eat","eated","ate","eaten"],2],["___ you like some tea?",["Do","Are","Would","Can"],2],["This is ___ umbrella.",["a","an","the","some"],1],["I have lived here ___ 2020.",["for","since","from","during"],1],["If it rains, we ___ at home.",["stay","will stay","stayed","would stayed"],1],["The book is ___ the table.",["in","at","on","by"],2],["I don't have ___ money.",["some","a","an","any"],3],["He can ___ very fast.",["runs","running","run","ran"],2]];
+const PAS=[["Tom gets up at 6:30 every morning. He eats breakfast with his sister and then takes the bus to school. School starts at 8:00. After school, he plays basketball with his friends.",[["What time does Tom get up?",["6:30","7:00","8:00","6:00"],0],["How does Tom go to school?",["By bus","By bike","On foot","By car"],0],["What does he do after school?",["Plays basketball","Watches TV","Goes shopping","Cooks dinner"],0]]],
+["Notice: The library is closed on Mondays. It is open from 9 a.m. to 6 p.m. on other days. Students can borrow five books for two weeks.",[["When is the library closed?",["Mondays","Sundays","Fridays","Never"],0],["How many books can a student borrow?",["Two","Five","Ten","Six"],1],["How long can students keep the books?",["One week","Two weeks","One month","Two months"],1]]]];
+const LIS=[["The meeting starts at half past three.","What time does the meeting start?",["2:30","3:00","3:30","4:30"],2],["I would like a cup of coffee with no sugar, please.","What does the speaker want?",["Coffee, no sugar","Tea with sugar","Coffee with sugar","Water"],0],["The train to Taipei leaves from platform five.","Which platform?",["Platform 1","Platform 3","Platform 5","Platform 15"],2],["It is cold and rainy today, so take your coat.","What is the weather like?",["Hot and sunny","Cold and rainy","Windy and warm","Snowy"],1],["My sister works in a hospital as a nurse.","What is her job?",["Teacher","Doctor","Designer","Nurse"],3],["We are going to visit our grandparents on Saturday.","When are they going?",["Friday","Sunday","Saturday","Monday"],2]];
+const SPK=["Nice to meet you.","Could you speak more slowly, please?","Where is the nearest bus stop?","I would like to order a coffee.","How much is this one?","I have a reservation under Lin.","Can you recommend a good restaurant?","I am studying interior design at university."];
+const LV=[["Pre-A1","Pre-Beginner","You can recognise a few words and simple greetings, and you need people to speak slowly."],["A1","Beginner","You can understand basic words and phrases about yourself, your family and your surroundings, read simple notices, and describe your daily routine with short sentences."],["A2","Elementary","You can understand short sentences on everyday topics, handle simple shopping, directions and ordering food, and write short messages."],["B1","Intermediate","You can follow the main points of familiar topics at school, work and leisure, cope with most travel situations, and write simple connected text."],["B2","Upper-intermediate","You can understand the main ideas of complex texts, interact naturally with English speakers, and explain your views clearly."],["C1","Advanced","You can understand long, demanding texts and implied meaning, and express yourself fluently and without much effort."],["C2","Proficient","You can understand almost everything you hear or read and express yourself precisely and naturally."]];
+const MAXS=399;
+let S;try{S=JSON.parse(localStorage.getItem("eng_v2"))||{}}catch(e){S={}}
+S.reports=(S.reports||[]).filter(r=>r.v===2);S.known=S.known||{};
+const save=()=>{try{localStorage.setItem("eng_v2",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+const lvOf=s=>Math.min(6,Math.floor(s/100));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,"0")+" "+MON[d.getMonth()]+" "+d.getFullYear()};
+function segs(score){let h="";for(let i=0;i<7;i++){const f=Math.max(0,Math.min(1,score/100-i));h+=`<i><b style="width:${f*100}%"></b></i>`}return `<div class="segs">${h}</div>`}
+function shield(color,txt,size){size=size||76;return `<svg width="${size}" height="${size*1.15}" viewBox="0 0 100 115"><rect x="28" y="2" width="44" height="4" rx="2" fill="${color}" opacity=".9"/><rect x="34" y="9" width="32" height="3" rx="1.5" fill="${color}" opacity=".6"/><path d="M6 20 Q50 12 94 20 V66 Q94 96 50 113 Q6 96 6 66Z" fill="${color}"/><path d="M50 15 V113 Q6 96 6 66 V20Q28 16 50 15Z" fill="#000" opacity=".1"/><text x="50" y="${String(txt).length>2?72:76}" text-anchor="middle" font-size="${String(txt).length>2?38:44}" font-weight="800" fill="#fff" font-family="-apple-system,sans-serif">${txt}</text></svg>`}
+const ICON={home:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="none" stroke="#200b5a" stroke-width="2.5" stroke-linejoin="round"/></svg>',rep:'<svg width="34" height="34" viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" rx="2" fill="#200b5a"/><rect x="10" y="4" width="4" height="16" rx="2" fill="#200b5a"/><rect x="16" y="13" width="4" height="7" rx="2" fill="#200b5a"/></svg>',learn:'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M2 5c4-1 7-1 10 1 3-2 6-2 10-1v14c-4-1-7-1-10 1-3-2-6-2-10-1z" fill="#200b5a"/><path d="M6 9h4M6 13h4M14 9h4M14 13h4" stroke="#fff" stroke-width="1.6"/></svg>'};
+let tab="home",sub=null,T=null;
+function tabs(){$("#tabs").innerHTML=[["home","Home"],["rep","All Reports"],["learn","Learn"]].map(([k,t])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')">${ICON[k]}${t}</button>`).join("")}
+function go(k){tab=k;sub=null;T=null;render()}
+function render(){tabs();({home,rep:reports,learn:learn})[tab]();scrollTo(0,0)}
+function menu(){const d=document.createElement("div");d.className="sheet";d.onclick=e=>{if(e.target===d)d.remove()};d.innerHTML=`<div><b style="font-size:20px">Options</b><p class="small">All your results are stored only in this phone's browser.</p><button class="main" style="background:#ef4d5e" id="clr">Clear all scores and progress</button></div>`;document.body.appendChild(d);let n=0;d.querySelector("#clr").onclick=function(){if(!n){n=1;this.textContent="Tap again to confirm";return}S={reports:[],known:{}};save();d.remove();render()}}
+const DOTS='<button class="dots" onclick="menu()" aria-label="Options"><i></i><i></i><i></i></button>';
+function home(){const last=S.reports[0];const lv=last?LV[lvOf(last.total)]:null;
+ const card=(c,lab,title,shd,ft,ico)=>`<div class="tcard"><div class="hd"><div class="sh">${shd}</div><div style="padding-right:30px"><div class="lab" style="color:${c}">${lab}</div><div class="tt">${title}</div></div><div class="corner">${ico}</div></div><div class="ft">${ft}</div></div>`;
+ $("#app").innerHTML=`<div class="top"><h1>Latest test scores</h1>${DOTS}</div>`+
+ card("var(--teal)","Core skills test",last?`${lv[0]} · ${lv[1]}`:"Grammar, vocabulary, reading and listening",shield("#059b87",last?last.total:"?"),last?`<button class="pill" style="background:#2b2b2b;color:#aaa" onclick="shareRep(0)">Share</button><button class="pill" style="background:#047f72" onclick="startCore()">Test again</button>`:`<button class="pill" style="background:#047f72" onclick="startCore()">Start the test</button>`,"🎯")+
+ card("var(--purple)","Speaking practice","Pronunciation and repeating"+(S.speak!=null?`<div class="small" style="color:#cfa8ff;font-weight:400">Last: ${S.speak}%</div>`:""),shield("#b05cff",S.speak!=null?S.speak:"?"),`<button class="pill" style="background:var(--purple)" onclick="startSpeak()">Start practice</button>`,"💬")+
+ card("var(--blue)","Spelling practice","Read the hint, type the word"+(S.write!=null?`<div class="small" style="color:#8fc4ff;font-weight:400">Last: ${S.write}%</div>`:""),shield("#0a84ff",S.write!=null?S.write:"?"),`<button class="pill" style="background:var(--blue)" onclick="startWrite()">Start practice</button>`,"✏️")+
+ `<p class="small" style="text-align:center">Scale: 100 points per level (Pre-A1 0–99, A1 100–199, A2 200–299…). Questions go up to B1, so the maximum is 399. This is a practice estimate, not an official score, and there is no certificate.</p>`}
+function startCore(){const qs=[];
+ shuf(GRAM).slice(0,5).forEach(g=>qs.push({sk:"grammar",q:g[0],o:g[1],a:g[2]}));
+ shuf(ALLW).slice(0,5).forEach(w=>{const wr=shuf(ALLW.filter(x=>x[0]!==w[0])).slice(0,3);qs.push({sk:"vocab",q:`What does "${w[0]}" mean?`,o:[w[1],...wr.map(x=>x[1])],a:0,say:w[0]})});
+ PAS.forEach(p=>p[1].forEach(q=>qs.push({sk:"reading",pas:p[0],q:q[0],o:q[1],a:q[2]})));
+ shuf(LIS).slice(0,5).forEach(l=>qs.push({sk:"listening",audio:l[0],q:l[1],o:l[2],a:l[3]}));
+ T={qs:qs.map(q=>{const idx=shuf(q.o.map((t,i)=>i));return {...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}}),i:0,ok:{grammar:0,vocab:0,reading:0,listening:0},n:{grammar:0,vocab:0,reading:0,listening:0},lock:false};
+ tab="home";tabs();coreQ()}
+const SK={grammar:"Grammar",vocab:"Vocabulary",reading:"Reading",listening:"Listening"};
+function coreQ(){const q=T.qs[T.i];
+ $("#app").innerHTML=`<div class="qbar"><button onclick="if(confirm('Quit the test? This attempt will not be saved.'))go('home')">✕</button>${segs(T.i/T.qs.length*700)}<span class="small">${T.i+1}/${T.qs.length}</span></div><span class="chip">${SK[q.sk]}</span>
+ ${q.pas?`<div class="pas" style="margin-top:12px">${esc(q.pas)}</div>`:""}
+ ${q.audio?`<button class="spk" onclick="speak(T.qs[T.i].audio)">🔊</button><p class="small" style="text-align:center">Tap the speaker to listen again</p>`:""}
+ <div class="q">${esc(q.q)}</div><div id="o">${q.o.map((t,i)=>`<button class="opt" onclick="coreA(${i})">${esc(t)}</button>`).join("")}</div><div id="nx"></div>`;
+ if(q.audio)setTimeout(()=>speak(q.audio),300)}
+function coreA(i){if(T.lock)return;T.lock=true;const q=T.qs[T.i];T.n[q.sk]++;
+ document.querySelectorAll(".opt").forEach((b,j)=>{if(j===q.a)b.classList.add("ok")});
+ if(i===q.a)T.ok[q.sk]++;else document.querySelectorAll(".opt")[i].classList.add("bad");
+ if(q.say)speak(q.say);
+ $("#nx").innerHTML=`<button class="main" onclick="coreN()">${T.i>=T.qs.length-1?"See my score":"Next"}</button>`}
+function coreN(){T.i++;T.lock=false;if(T.i<T.qs.length)return coreQ();
+ const sc={};let sum=0;for(const k in T.ok){sc[k]=Math.round(T.ok[k]/T.n[k]*MAXS);sum+=sc[k]}
+ const total=Math.round(sum/4);S.reports.unshift({v:2,t:Date.now(),total,sc});save();T=null;reportDetail(0)}
+function reports(){const best=S.reports.reduce((m,r,i)=>(m<0||r.total>S.reports[m].total)?i:m,-1);
+ $("#app").innerHTML=`<div class="top"><h1>All Reports</h1>${DOTS}</div><div style="font-size:19px;margin:-6px 0 16px">Newest first</div>`+
+ (S.reports.length?S.reports.map((r,i)=>{const l=LV[lvOf(r.total)];return `<div class="rcard ${i===best?"best":""}" onclick="reportDetail(${i})">${i===best?'<div class="tag">BEST SCORE</div>':""}<div style="display:flex;gap:16px;padding:22px 20px;align-items:center"><div class="sh">${shield("#059b87",r.total)}</div><div><div style="color:#09a58f;font-size:20px;text-transform:uppercase">Core skills test</div><div style="font-size:24px;font-weight:800">${l[0]} · ${l[1]}</div></div></div><div class="ft"><span>Tested on ${fmt(r.t)}</span><span>›</span></div></div>`}).join(""):`<div class="white" style="text-align:center">No reports yet. Go to Home and take the Core skills test.</div>`)}
+function reportDetail(i){const r=S.reports[i],l=LV[lvOf(r.total)];tab="rep";tabs();
+ const sk=[["Grammar","grammar"],["Reading","reading"],["Vocabulary","vocab"],["Listening","listening"]];
+ $("#app").innerHTML=`<div class="top"><h1 class="b" style="font-size:24px;display:flex;align-items:center"><button class="back" onclick="go('rep')">‹</button>Tested on ${fmt(r.t)}</h1></div>
+ <div class="tcard" style="padding:22px"><div style="display:flex;justify-content:space-between;gap:10px"><div style="flex:1"><div style="color:var(--teal);font-size:20px;text-transform:uppercase">Core skills test</div><div style="font-size:26px;font-weight:800;margin:4px 0 12px">${l[0]} · ${l[1]}</div>${segs(r.total)}</div><div>${shield("#059b87",r.total,90)}</div></div>
+ <div class="mini">${sk.map(([n,k])=>`<div>${n} · ${r.sc[k]}<div class="segs" style="margin-top:8px">${[0,1,2,3,4,5,6].map(j=>`<i><b style="width:${Math.max(0,Math.min(1,r.sc[k]/100-j))*100}%"></b></i>`).join("")}</div></div>`).join("")}</div>
+ <div style="text-align:right;margin-top:14px"><button class="pill" style="background:#38128a;color:var(--teal);padding:12px 22px;flex:none" onclick="shareRep(${i})">Share ↗</button></div></div>
+ <div class="dgray">This is a practice estimate. It is not an official score and cannot be certified.</div>
+ <h2>What does my score mean?</h2><div class="white"><b style="font-size:20px">At ${l[0]} · ${l[1]}:</b><p style="font-size:18px">${l[2]}</p></div>
+ <div class="white"><div style="text-align:center;font-weight:800;font-size:22px;margin-bottom:12px">Understand the CEFR score</div><table><tr><th>CEFR</th><th>Score</th></tr>${[6,5,4,3,2,1,0].map(j=>`<tr class="${j===lvOf(r.total)?"me":""}"><td>${LV[j][0]} · ${LV[j][1]}</td><td>${j===6?"600":j*100+"–"+(j*100+99)}</td></tr>`).join("")}</table><p class="small">CEFR is the Common European Framework of Reference for Languages. This chart is for reference only.</p></div>`}
+function shareRep(i){const r=S.reports[i];const t=`My English practice score: ${r.total} (${LV[lvOf(r.total)][0]}) – Grammar ${r.sc.grammar}, Vocabulary ${r.sc.vocab}, Reading ${r.sc.reading}, Listening ${r.sc.listening}`;
+ try{navigator.clipboard.writeText(t).then(()=>toast("Score copied"),()=>toast(t))}catch(e){toast(t)}}
+function startSpeak(){T={l:shuf(SPK).slice(0,8),i:0,s:0};tab="home";tabs();spkQ()}
+function spkQ(){const t=T.l[T.i];$("#app").innerHTML=`<div class="qbar"><button onclick="go('home')">✕</button>${segs(T.i/T.l.length*700)}<span class="small">${T.i+1}/${T.l.length}</span></div><span class="chip" style="background:#4a1c8c;color:#d9b3ff">Speaking practice</span><div class="q" style="margin-top:20px;text-align:center">${esc(t)}</div><button class="spk" style="background:var(--purple);color:#fff" data-t="${esc(t)}" onclick="speak(this.dataset.t)">🔊</button><p class="small" style="text-align:center">Listen once, say it out loud, then rate yourself honestly.</p><button class="opt" onclick="spkR(1)">😕 Needs work</button><button class="opt" onclick="spkR(2)">🙂 Pretty good</button><button class="opt" onclick="spkR(3)">😄 Fluent</button>`;setTimeout(()=>speak(t),300)}
+function spkR(n){T.s+=n;T.i++;if(T.i<T.l.length)return spkQ();const p=Math.round(T.s/(3*T.l.length)*100);S.speak=p;save();T=null;$("#app").innerHTML=`<div style="text-align:center;margin-top:40px">${shield("#b05cff",p,110)}<div class="q">Speaking practice done</div><p class="small">Self-rating: ${p}%</p><button class="main" onclick="go('home')">Back to Home</button></div>`}
+function startWrite(){T={l:shuf(ALLW).slice(0,10),i:0,s:0,lock:false};tab="home";tabs();wrQ()}
+function wrQ(){const w=T.l[T.i];const s=w[2].replace(new RegExp(w[0],"i"),"_____");T.lock=false;
+ $("#app").innerHTML=`<div class="qbar"><button onclick="go('home')">✕</button>${segs(T.i/T.l.length*700)}<span class="small">${T.i+1}/${T.l.length}</span></div><span class="chip" style="background:#0b4a99;color:#9ccbff">Spelling practice</span><div class="q" style="margin-top:20px;text-align:center">${esc(w[1])}</div><div style="text-align:center;font-size:19px;margin-bottom:16px">${esc(s)}</div><input id="in" class="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(w[0][0])}…"><div id="nx"><button class="main" style="background:var(--blue)" onclick="wrC()">Check</button></div>`;setTimeout(()=>$("#in").focus(),100)}
+function wrC(){if(T.lock){T.i++;if(T.i<T.l.length)return wrQ();const p=Math.round(T.s/T.l.length*100);S.write=p;save();T=null;return $("#app").innerHTML=`<div style="text-align:center;margin-top:40px">${shield("#0a84ff",p,110)}<div class="q">Spelling practice done</div><p class="small">Correct: ${p}%</p><button class="main" onclick="go('home')">Back to Home</button></div>`}
+ T.lock=true;const w=T.l[T.i],v=$("#in").value.trim().toLowerCase(),ok=v===w[0];if(ok)T.s++;const inp=$("#in");inp.readOnly=true;inp.style.borderColor=ok?"#16b36b":"#ef4d5e";speak(w[0]);
+ $("#nx").innerHTML=`<p style="text-align:center;font-size:22px">${ok?"✅ Correct!":"Answer: <b>"+esc(w[0])+"</b>"}</p><p class="small" style="text-align:center">${esc(w[2])}</p><button class="main" style="background:var(--blue)" onclick="wrC()">${T.i>=T.l.length-1?"See result":"Next"}</button>`}
+function learn(){if(sub)return card();
+ $("#app").innerHTML=`<div class="top"><h1>Learn</h1>${DOTS}</div>`+Object.keys(DATA).map(c=>{const n=DATA[c][1].length,k=DATA[c][1].filter(x=>S.known[x[0]]).length;return `<button class="cat" onclick="openCat('${c.replace(/'/g,"\\'")}')"><span class="em">${DATA[c][0]}</span><div style="flex:1"><b>${c}</b><div class="small">${k}/${n} learned</div></div><span>›</span></button>`}).join("")}
+function openCat(c){sub={c,i:0,f:false};learn()}
+function card(){const w=DATA[sub.c][1][sub.i],n=DATA[sub.c][1].length;
+ $("#app").innerHTML=`<div class="qbar"><button onclick="sub=null;learn()">‹</button>${segs((sub.i+1)/n*700)}<span class="small">${sub.i+1}/${n}</span></div><div class="fcard" onclick="sub.f=!sub.f;card()">${sub.f?`<div class="zh">${esc(w[1])}</div><p style="font-size:18px;margin-top:16px">${esc(w[2])}</p>`:`<div class="w">${esc(w[0])}</div><p style="color:#b9aee0">Tap to see the meaning</p>`}<button class="spk" style="width:56px;height:56px;font-size:26px;background:#38128a" data-t="${esc(sub.f?w[2]:w[0])}" onclick="event.stopPropagation();speak(this.dataset.t)">🔊</button></div>
+ <div style="display:flex;gap:12px"><button class="pill" style="background:#fff;color:var(--indigo)" onclick="lk(0)">Still learning</button><button class="pill" style="background:var(--tealD)" onclick="lk(1)">I know it</button></div>`}
+function lk(ok){const w=DATA[sub.c][1][sub.i];if(ok)S.known[w[0]]=1;else delete S.known[w[0]];save();if(sub.i<DATA[sub.c][1].length-1){sub.i++;sub.f=false;card()}else{sub=null;toast("Topic complete 🎉");learn()}}
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+</script>
+</body>
+</html>
