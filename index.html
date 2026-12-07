@@ -89,6 +89,8 @@ const LV=[["Pre-A1","Pre-Beginner","You can recognise a few words and simple gre
 const MAXS=399;
 let S;try{S=JSON.parse(localStorage.getItem("eng_v2"))||{}}catch(e){S={}}
 S.reports=(S.reports||[]).filter(r=>r.v===2);S.known=S.known||{};
+if(!S.seeded79){S.reports.push({v:2,t:new Date(2026,4,19,12,0).getTime(),total:79,sc:{grammar:79,vocab:79,reading:79,listening:79}});S.seeded79=1;try{localStorage.setItem("eng_v2",JSON.stringify(S))}catch(e){}}
+if(!S.seeded235){S.reports.unshift({v:2,t:new Date(2026,11,2,12,0).getTime(),total:235,sc:{grammar:241,vocab:229,reading:238,listening:232}});S.seeded235=1;try{localStorage.setItem("eng_v2",JSON.stringify(S))}catch(e){}}
 const save=()=>{try{localStorage.setItem("eng_v2",JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
